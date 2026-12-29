@@ -1,16 +1,4 @@
-const currency = 'ل.س';
-const categories = [
-  { id: 'all', name: 'جميع الأصناف', icon: '✦' },
-  { id: 'shawarma', name: 'قسم الشاورما', icon: '🌯' },
-  { id: 'chicken', name: 'فروج', icon: '🔥' },
-  { id: 'western-sandwich', name: 'سندويش الغربي', icon: '🍔' },
-  { id: 'western-meal', name: 'وجبات الغربي', icon: '🍗' },
-  { id: 'shawarma-meal', name: 'وجبات الشاورما', icon: '🍽️' },
-  { id: 'potatoes', name: 'قسم البطاطا', icon: '🍟' },
-  { id: 'drinks', name: 'المشروبات', icon: '🥤' },
-  { id: 'appetizers', name: 'مقبلات', icon: '🥗' }
-];
-const dishes = [
+const sampleDishes = [
   { name: 'شاورما دجاج', category: 'shawarma', price: 25000, description: 'شاورما دجاج متبلة مع الثومية والمخللات في خبز محمّص.', image: 2, badge: 'الأكثر طلباً' },
   { name: 'فروج مشوي كامل', category: 'chicken', price: 95000, description: 'فروج كامل مشوي على الفحم بتتبيلة الريس، مع مخللات وصوص.', image: 3, badge: 'اختيار الريس' },
   { name: 'نصف فروج مشوي', category: 'chicken', price: 50000, description: 'نصف فروج مشوي على الفحم مع بطاطا وخبز طازج.', image: 4 },
@@ -25,6 +13,7 @@ const dishes = [
   { name: 'مشروب غازي', category: 'drinks', price: 7000, description: 'مشروب غازي مثلج ومنعش.', image: 8 },
   { name: 'صحن مقبلات', category: 'appetizers', price: 15000, description: 'تشكيلة من الثومية والمخللات وسلطة الملفوف والحمص.', image: 3, sheet: 'extra' }
 ];
+let dishes = [];
 const filters = document.querySelector('#filters');
 const grid = document.querySelector('#dishes');
 const search = document.querySelector('#search');
@@ -49,14 +38,22 @@ function render() {
   document.querySelector('#category-title').textContent = categories.find(category => category.id === selected).name;
   const count = visible.length;
   document.querySelector('#count').textContent = count === 1 ? 'صنف واحد' : count === 2 ? 'صنفان' : `${count} ${count > 10 ? 'صنفاً' : 'أصناف'}`;
-  grid.innerHTML = visible.map(dish => {
-    const extra = dish.sheet === 'extra';
-    const columns = extra ? 2 : 3;
-    const step = 100 / (columns - 1);
-    const position = `${(dish.image % columns) * step}% ${Math.floor(dish.image / columns) * step}%`;
-    return `<article class="dish"><div class="dish-image-wrap"><div class="dish-image${extra ? ' dish-image-extra' : ''}" role="img" aria-label="${dish.name}" style="background-position:${position}"></div>${dish.badge ? `<span class="badge">${dish.badge}</span>` : ''}</div><div class="dish-body"><div class="dish-title"><h3>${dish.name}</h3><span class="price">${dish.price.toLocaleString('en-US')} <small>${currency}</small></span></div><p>${dish.description}</p></div></article>`;
-  }).join('');
+  grid.innerHTML = visible.map(dish => `<article class="dish"><div class="dish-image-wrap">${dishPhoto(dish)}${dish.badge ? `<span class="badge">${escapeHtml(dish.badge)}</span>` : ''}</div><div class="dish-body"><div class="dish-title"><h3>${escapeHtml(dish.name)}</h3><span class="price">${formatPrice(dish.price)} <small>${currency}</small></span></div><p>${escapeHtml(dish.description)}</p></div></article>`).join('');
   document.querySelector('#empty-state').hidden = visible.length !== 0;
 }
 search.addEventListener('input', render);
-render();
+async function loadMenu() {
+  const message = document.querySelector('#menu-status');
+  message.hidden = false;
+  message.textContent = 'جاري تحميل المنيو…';
+  try {
+    if (location.protocol === 'file:') dishes = sampleDishes;
+    else dishes = (await menuRequest('/menu')).dishes;
+    message.hidden = true;
+    render();
+  } catch (error) {
+    message.textContent = 'تعذر تحميل المنيو. حاول تحديث الصفحة.';
+    console.error(error);
+  }
+}
+loadMenu();

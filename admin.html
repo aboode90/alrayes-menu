@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131211">
+  <title>إدارة المنيو | مطعم الريس</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♛</span><div><strong>الريّس</strong><small>AL RAYES RESTAURANT</small></div></a><a class="header-link" href="index.html" target="_blank" rel="noopener">عرض المنيو</a></div></header>
+<main class="container admin-main">
+  <section class="login-panel" id="login-panel">
+    <div class="login-icon" aria-hidden="true">♛</div><h1>لوحة التحكم</h1><p>تسجيل دخول صاحب المطعم</p>
+    <form id="login-form"><label for="password">كلمة المرور</label><div class="password-field"><input type="password" id="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور"><button type="button" id="show-password" aria-label="إظهار كلمة المرور">إظهار</button></div><button class="primary-button" type="submit" id="login-button">تسجيل الدخول</button><p id="login-error" class="notice error" role="alert" hidden></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dashboard-heading"><div><div class="eyebrow"><span></span> الإدارة</div><h1>إدارة المنيو</h1><p>عدّل الأصناف والأسعار ثم احفظ التغييرات لنشرها للزبائن.</p></div><button class="secondary-button" id="logout">تسجيل الخروج</button></div>
+    <div class="stats"><div><span>الأصناف</span><strong id="total-count">٠</strong></div><div><span>المتوفرة</span><strong id="available-count">٠</strong></div><div><span>المخفية</span><strong id="hidden-count">٠</strong></div></div>
+    <div class="admin-toolbar"><input id="admin-search" type="search" placeholder="ابحث عن صنف…" aria-label="ابحث عن صنف"><select id="admin-category" aria-label="اختر القسم"></select><button class="primary-button" id="add-item" type="button">+ إضافة صنف</button></div>
+    <p class="notice" id="admin-status" aria-live="polite" hidden></p><div id="admin-list" class="admin-list"></div>
+    <div class="save-bar"><div><strong id="save-heading">جميع التغييرات محفوظة</strong><small id="save-hint">اضغط على تعديل لتحديث بيانات الصنف.</small></div><button id="save-menu" class="primary-button" type="button" disabled>حفظ ونشر التغييرات</button></div>
+  </section>
+</main>
+<dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><h2 id="dialog-title">تعديل الصنف</h2><button class="secondary-button" type="button" id="close-dialog" aria-label="إغلاق">×</button></div><div class="fieldset"><label>اسم الصنف<input id="edit-name" required maxlength="100"></label><div class="form-row"><label>القسم<select id="edit-category" required></select></label><label>السعر (ل.س)<input id="edit-price" type="number" min="0" max="1000000000" step="1" required inputmode="numeric"></label></div><label>الوصف<textarea id="edit-description" rows="3" maxlength="500"></textarea></label><label>وسم اختياري<input id="edit-badge" maxlength="40" placeholder="مثلاً: الأكثر طلباً"></label><div class="image-editor"><div id="image-preview" class="dish-image-wrap"></div><div><label>صورة الصنف<input id="edit-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><small>JPG أو PNG أو WEBP، حتى 4 ميغابايت.</small><button type="button" class="secondary-button" id="remove-photo">إزالة الصورة</button></div></div><label class="checkbox"><input type="checkbox" id="edit-available" checked> عرض الصنف في المنيو</label></div><p class="notice error" id="edit-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-edit">إلغاء</button><button type="submit" class="primary-button" id="apply-edit">اعتماد التعديل</button></div></form></dialog>
+<script src="menu-data.js"></script><script src="admin.js"></script>
+</body></html>
