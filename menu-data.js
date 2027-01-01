@@ -17,7 +17,7 @@ function dishPhoto(dish) {
   if (typeof dish.photoPath === 'string' && /^\/photos\/[a-f0-9-]{36}\.(jpg|png|webp)$/.test(dish.photoPath)) return `<img class="dish-photo" src="${API_ROOT}${dish.photoPath}" alt="${escapeHtml(dish.name)}" loading="lazy">`;
   const extra = dish.sheet === 'extra';
   const columns = extra ? 2 : 3;
-  if (!Number.isInteger(dish.image) || dish.image < 0 || dish.image >= columns*columns) return '<div class="photo-placeholder">♛</div>';
+  if (!Number.isInteger(dish.image) || dish.image < 0 || dish.image >= columns*columns) return '<div class="photo-placeholder"><img src="assets/logo.png" alt="مطعم الريس"></div>';
   const step = 100 / (columns - 1);
   const position = `${(dish.image % columns) * step}% ${Math.floor(dish.image / columns) * step}%`;
   return `<div class="dish-image${extra ? ' dish-image-extra' : ''}" role="img" aria-label="${escapeHtml(dish.name)}" style="background-position:${position}"></div>`;
